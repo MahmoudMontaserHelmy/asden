@@ -865,10 +865,10 @@
 </div>
 
 <script>
-const GITHUB_MENU_JSON_URL = "./menu.json";
+const GITHUB_MENU_CSV_URL = "./menu.csv";
 const GITHUB_SETTINGS_JSON_URL = "./settings.json";
 
-const CACHE_KEY = "salem_github_db_cache_v1";
+const CACHE_KEY = "salem_github_csv_cache_v1";
 const CART_STORAGE_KEY = "restaurant_menu_cart_v1";
 const LANG_STORAGE_KEY = "restaurant_menu_lang_v1";
 
@@ -1181,6 +1181,139 @@ function initOrderMode() {
     tableInfoBox.style.display = 'none';
     deliveryFields.style.display = 'block';
   }
+}
+
+function parseCsvRows(csvText) {
+  const rows = [];
+  let row = [];
+  let cell = '';
+  let inQuotes = false;
+
+  const cleanText = csvText.replace(/^\uFEFF/, '');
+  for (let i = 0; i < cleanText.length; i++) {
+    const ch = cleanText[i];
+    const next = cleanText[i + 1];
+
+    if (ch === '"') {
+      if (inQuotes && next === '"') {
+        cell += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      row.push(cell.trim());
+      cell = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && next === '\n') i++;
+      row.push(cell.trim());
+      if (row.some(v => v !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell.trim());
+    if (row.some(v => v !== '')) rows.push(row);
+  }
+  return rows;
+}
+
+function slugifyId(str, fallback) {
+  const s = (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return s || fallback;
+}
+
+function parsePriceNum(raw) {
+  const n = parseFloat(String(raw || '').replace(/[^0-9.]/g, ''));
+  return (!isNaN(n) && n > 0) ? n : null;
+}
+
+function csvToCategories(csvText) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return [];
+
+  const headers = rows[0].map(h => h.toLowerCase().trim());
+  const idxOf = (names, fallbackIdx) => {
+    for (const name of names) {
+      const idx = headers.indexOf(name);
+      if (idx !== -1) return idx;
+    }
+    return fallbackIdx;
+  };
+
+  const cCatId = idxOf(['category_id', 'cat_id', 'categoryid'], -1);
+  const cCatAr = idxOf(['category_ar', 'cat_ar', 'category'], -1);
+  const cCatEn = idxOf(['category_en', 'cat_en'], -1);
+  const cCatIcon = idxOf(['category_icon', 'cat_icon', 'icon'], -1);
+  const cItemId = idxOf(['item_id', 'id'], -1);
+  const cItemAr = idxOf(['item_ar', 'name_ar', 'name', 'item'], -1);
+  const cItemEn = idxOf(['item_en', 'name_en'], -1);
+  const cPrice = idxOf(['price'], -1);
+  const cImg = idxOf(['img', 'image', 'image_url'], -1);
+  const cSmall = idxOf(['price_small', 'small_price', 'small'], -1);
+  const cMedium = idxOf(['price_medium', 'medium_price', 'medium'], -1);
+  const cLarge = idxOf(['price_large', 'large_price', 'large'], -1);
+
+  const catMap = new Map();
+
+  for (let r = 1; r < rows.length; r++) {
+    const cols = rows[r];
+    const getCol = (idx) => (idx >= 0 && idx < cols.length) ? (cols[idx] || '').trim() : '';
+
+    const itemAr = getCol(cItemAr);
+    const itemEn = getCol(cItemEn);
+    const catAr = getCol(cCatAr);
+    const catEn = getCol(cCatEn);
+
+    if (!itemAr && !itemEn && !catAr && !catEn) continue;
+
+    const catId = getCol(cCatId) || slugifyId(catEn || catAr, `cat-${r}`);
+    const catIcon = getCol(cCatIcon) || '🍽️';
+
+    if (!catMap.has(catId)) {
+      catMap.set(catId, {
+        id: catId,
+        ar: catAr || catEn || catId,
+        en: catEn || catAr || catId,
+        icon: catIcon,
+        items: []
+      });
+    }
+
+    if (itemAr || itemEn) {
+      const catObj = catMap.get(catId);
+      const itemId = getCol(cItemId) || `${catId}-${r}`;
+      const img = getCol(cImg);
+      const basePrice = parsePriceNum(getCol(cPrice)) || 0;
+
+      const sizes = {};
+      const pSmall = parsePriceNum(getCol(cSmall));
+      const pMedium = parsePriceNum(getCol(cMedium));
+      const pLarge = parsePriceNum(getCol(cLarge));
+
+      if (pSmall !== null) sizes.small = pSmall;
+      if (pMedium !== null) sizes.medium = pMedium;
+      if (pLarge !== null) sizes.large = pLarge;
+
+      const hasSizes = Object.keys(sizes).length > 0;
+      const defaultSizeKey = hasSizes ? Object.keys(sizes)[0] : 'standard';
+      const defaultPrice = hasSizes ? sizes[defaultSizeKey] : basePrice;
+
+      catObj.items.push({
+        id: itemId,
+        ar: itemAr || itemEn,
+        en: itemEn || itemAr,
+        price: defaultPrice,
+        sizes: hasSizes ? sizes : null,
+        img
+      });
+    }
+  }
+
+  return Array.from(catMap.values());
 }
 
 function getItemActivePrice(item, sizeKey) {
@@ -1648,18 +1781,19 @@ async function loadGithubDatabase() {
     }
   }
 
-  if (GITHUB_MENU_JSON_URL) {
+  if (GITHUB_MENU_CSV_URL) {
     try {
-      const res = await fetch(`${GITHUB_MENU_JSON_URL}?_t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetch(`${GITHUB_MENU_CSV_URL}?_t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
-        const ghMenu = await res.json();
-        if (Array.isArray(ghMenu.categories) && ghMenu.categories.length > 0) {
-          MENU_DATA = ghMenu.categories;
+        const csvText = await res.text();
+        const parsedCats = csvToCategories(csvText);
+        if (Array.isArray(parsedCats) && parsedCats.length > 0) {
+          MENU_DATA = parsedCats;
           loadedFromGithub = true;
         }
       }
     } catch (err) {
-      console.warn('Menu JSON fallback:', err);
+      console.warn('Menu CSV fallback:', err);
     }
   }
 
