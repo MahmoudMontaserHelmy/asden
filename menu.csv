@@ -1,0 +1,9 @@
+category_id,category_ar,category_en,category_icon,item_id,item_ar,item_en,price,price_small,price_medium,price_large,img
+koshary,كشري,Koshary,🍲,ksh-101,كشري صغير,Small Koshary,25,,,,
+koshary,كشري,Koshary,🍲,ksh-102,كشري وسط,Medium Koshary,35,,,,
+koshary,كشري,Koshary,🍲,ksh-103,كشري كبير,Large Koshary,45,,,,
+koshary,كشري,Koshary,🍲,ksh-104,كشري ميكس,Mix Koshary,55,55,70,85,
+juice,عصير,Juice,🍹,jrc-201,عصير قصب,Sugarcane Juice,20,,,,
+juice,عصير,Juice,🍹,jrc-202,عصير مانجا,Mango Juice,35,,,,
+juice,عصير,Juice,🍹,jrc-203,عصير برتقال,Orange Juice,25,,,,
+juice,عصير,Juice,🍹,jrc-204,عصير ليمون بالنعناع,Mint Lemonade,25,,,,
