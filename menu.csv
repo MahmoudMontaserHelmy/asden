@@ -1,9 +1,10 @@
 category_id,category_ar,category_en,category_icon,item_id,item_ar,item_en,price,price_small,price_medium,price_large,img
-koshary,Ù„Ø­Ù…,Koshary,ğŸ²,ksh-101,ÙƒØ´Ø±ÙŠ ØµØºÙŠØ±,Small Koshary,25,,,,
-koshary,ÙƒØ´Ø±ÙŠ,Koshary,ğŸ²,ksh-102,ÙƒØ´Ø±ÙŠ ÙˆØ³Ø·,Medium Koshary,35,,,,
-koshary,ÙƒØ´Ø±ÙŠ,Koshary,ğŸ²,ksh-103,ÙƒØ´Ø±ÙŠ ÙƒØ¨ÙŠØ±,Large Koshary,45,,,,
-koshary,ÙƒØ´Ø±ÙŠ,Koshary,ğŸ²,ksh-104,ÙƒØ´Ø±ÙŠ Ù…ÙŠÙƒØ³,Mix Koshary,55,55,70,85,
-juice,Ø¹ØµÙŠØ±,Juice,ğŸ¹,jrc-201,Ø¹ØµÙŠØ± Ù‚ØµØ¨,Sugarcane Juice,20,,,,
-juice,Ø¹ØµÙŠØ±,Juice,ğŸ¹,jrc-202,Ø¹ØµÙŠØ± Ù…Ø§Ù†Ø¬Ø§,Mango Juice,35,,,,
-juice,Ø¹ØµÙŠØ±,Juice,ğŸ¹,jrc-203,Ø¹ØµÙŠØ± Ø¨Ø±ØªÙ‚Ø§Ù„,Orange Juice,25,,,,
-juice,Ø¹ØµÙŠØ±,Juice,ğŸ¹,jrc-204,Ø¹ØµÙŠØ± Ù„ÙŠÙ…ÙˆÙ† Ø¨Ø§Ù„Ù†Ø¹Ù†Ø§Ø¹,Mint Lemonade,25,,,,
+äÕİ İÑÎÉ ãÔæíÉ ãÚ ÃÑÒ æÈØÇØÓ,mel-101,Main Meals,,æÌÈÇÊ ÑÆíÓíÉ,meals,https://i.pinimg.com/736x/b8/ac/3b/b8ac3b95112b487aa28b45b74a07e2a3.jpg,175,Half Grilled Chicken Meal,,,
+æÌÈÉ ãíßÓ ÌÑíá,mel-102,Main Meals,,æÌÈÇÊ ÑÆíÓíÉ,meals,https://images.unsplash.com/photo-1544025162-d76694265947?w=800&h=600&fit=crop,260,Mixed Grill Meal,,,
+æÌÈÉ ÇÓßÇáæÈ ÈÇäíå,mel-103,Main Meals,,æÌÈÇÊ ÑÆíÓíÉ,meals,,165,Escalope Pane Meal,,,
+æÌÈÉ İÇåíÊÇ İÑÇÎ,mel-104,Main Meals,,æÌÈÇÊ ÑÆíÓíÉ,meals,https://www.vetogate.com/Upload/libfiles/75/0/355.jpg,180,Chicken Fajita Meal,,,
+ØÇÌä ãßÑæäÉ ÈÇáİÑÇÎ,taj-201,Tajines,,ØæÇÌä,tajines,https://i.ytimg.com/vi/PMXJIE4eguo/maxresdefault.jpg,65,Chicken Pasta Tajine,,,
+ØÇÌä ãßÑæäÉ ÈÇááÍãÉ,taj-202,Tajines,,ØæÇÌä,tajines,https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&h=600&fit=crop,75,Beef Pasta Tajine,,,
+ØÇÌä ãßÑæäÉ ÈÇáÓÌŞ,taj-203,Tajines,,ØæÇÌä,tajines,https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=800&h=600&fit=crop,70,Sausage Pasta Tajine,,,
+ØÇÌä ãßÑæäÉ ÈÇáÌÈäÉ,taj-204,Tajines,,ØæÇÌä,tajines,https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&h=600&fit=crop,60,Cheese Pasta Tajine,,,
+ÈÑÌÑ ßáÇÓíß,brg-301,Burgers,,ÈÑÌÑ,burgers,https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=600&fit=crop,95,Classic Burger,95,125,155
