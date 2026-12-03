@@ -1,1 +1,24 @@
 
+{
+  "whatsapp": "201064280870",
+  "whatsappHeaderUrl": "",
+  "logoUrl": "",
+  "defaultLang": "ar",
+  "restaurantNameAr": "سالم",
+  "restaurantNameEn": "Salem",
+  "restaurantSubtitleAr": "اختر أصنافك وأرسل طلبك مباشرة عبر واتساب",
+  "restaurantSubtitleEn": "Pick your items and send your order directly via WhatsApp",
+  "badgeAr": "✦ قائمة الطعام الرقمية ✦",
+  "badgeEn": "✦ DIGITAL MENU ✦",
+  "currencyAr": "ج.م",
+  "currencyEn": "EGP",
+  "colors": {
+    "primary": "#C93B2B",
+    "primaryDeep": "#9E271A",
+    "secondary": "#1C1917",
+    "bg": "#FAF7F5",
+    "card": "#FFFFFF",
+    "strip": "#F3ECE7",
+    "wa": "#16A34A"
+  }
+}
